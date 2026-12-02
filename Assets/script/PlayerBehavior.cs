@@ -1,9 +1,12 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Rigidbody), typeof(AudioSource))]
 public class PlayerBehavior : MonoBehaviour
 {
+    private const float FinishLine = 0.96f;
+
     [SerializeField] private float moveSpeed = 8f;
 
     private InputAction up;
@@ -14,6 +17,7 @@ public class PlayerBehavior : MonoBehaviour
     private AudioSource hitSound;
     private Camera gameCamera;
     private Vector3 spawnPosition;
+    private bool finished;
 
     private void Awake()
     {
@@ -29,6 +33,19 @@ public class PlayerBehavior : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (finished)
+        {
+            return;
+        }
+
+        // Check the position after the previous physics step has handled overlaps.
+        if (gameCamera.WorldToViewportPoint(playerBody.position).y >= FinishLine)
+        {
+            finished = true;
+            SceneManager.LoadScene("EndScene");
+            return;
+        }
+
         MovePlayer();
     }
 
