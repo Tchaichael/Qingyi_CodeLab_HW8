@@ -8,6 +8,7 @@ public class PlayerBehavior : MonoBehaviour
     private const float FinishLine = 0.96f;
 
     [SerializeField] private float moveSpeed = 8f;
+    [SerializeField] private GameObject[] hearts;
 
     private InputAction up;
     private InputAction down;
@@ -18,6 +19,8 @@ public class PlayerBehavior : MonoBehaviour
     private Camera gameCamera;
     private Vector3 spawnPosition;
     private bool finished;
+    private int lives;
+    private double lastHitTime = double.NegativeInfinity;
 
     private void Awake()
     {
@@ -29,6 +32,7 @@ public class PlayerBehavior : MonoBehaviour
         hitSound = GetComponent<AudioSource>();
         gameCamera = Camera.main;
         spawnPosition = playerBody.position;
+        lives = hearts.Length;
     }
 
     private void FixedUpdate()
@@ -73,11 +77,36 @@ public class PlayerBehavior : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.TryGetComponent<AsteroidBehavior>(out _))
+        if (finished || !other.TryGetComponent<AsteroidBehavior>(out _))
         {
-            hitSound.Play();
-            Respawn();
+            return;
         }
+
+        // Overlapping several hazards in the same physics step costs one life.
+        double hitTime = Time.fixedTimeAsDouble;
+        if (hitTime == lastHitTime)
+        {
+            return;
+        }
+
+        lastHitTime = hitTime;
+        LoseLife();
+    }
+
+    private void LoseLife()
+    {
+        lives--;
+        hearts[lives].SetActive(false);
+        hitSound.Play();
+
+        if (lives == 0)
+        {
+            finished = true;
+            SceneManager.LoadScene("DefeatScene");
+            return;
+        }
+
+        Respawn();
     }
 
     private void Respawn()

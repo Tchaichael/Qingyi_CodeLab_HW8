@@ -559,6 +559,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e11d133894229c7489238d0b858c6a5b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBehavior
+  hearts:
+  - {fileID: 22000010}
+  - {fileID: 22000020}
+  - {fileID: 22000030}
   moveSpeed: 8
 --- !u!54 &1038428301
 Rigidbody:
@@ -731,10 +735,198 @@ MonoBehaviour:
   hazardPrefab: {fileID: 9156910554451700323, guid: 1d70f3378546ce54c836f1912241c6c9, type: 3}
   player: {fileID: 1038428300}
   gameCamera: {fileID: 330585545}
+--- !u!1 &22000001
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22000002}
+  - component: {fileID: 22000003}
+  - component: {fileID: 22000004}
+  m_Layer: 5
+  m_Name: Lives Canvas
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &22000002
+RectTransform:
+  m_GameObject: {fileID: 22000001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children:
+  - {fileID: 22000011}
+  - {fileID: 22000021}
+  - {fileID: 22000031}
+  m_Father: {fileID: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!223 &22000003
+Canvas:
+  m_GameObject: {fileID: 22000001}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_ReceivesEvents: 0
+  m_TargetDisplay: 0
+--- !u!114 &22000004
+MonoBehaviour:
+  m_GameObject: {fileID: 22000001}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_UiScaleMode: 1
+  m_ReferenceResolution: {x: 1280, y: 720}
+  m_ScreenMatchMode: 0
+  m_MatchWidthOrHeight: 0.5
+  m_ReferencePixelsPerUnit: 100
+--- !u!1 &22000010
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22000011}
+  - component: {fileID: 22000012}
+  - component: {fileID: 22000013}
+  m_Layer: 5
+  m_Name: Heart 1
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &22000011
+RectTransform:
+  m_GameObject: {fileID: 22000010}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 22000002}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -122, y: -34}
+  m_SizeDelta: {x: 38, y: 38}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &22000012
+CanvasRenderer:
+  m_GameObject: {fileID: 22000010}
+  m_CullTransparentMesh: 1
+--- !u!114 &22000013
+MonoBehaviour:
+  m_GameObject: {fileID: 22000010}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_Texture: {fileID: 2800000, guid: f27d74922827406a84c5f48d3bf80f6c, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!1 &22000020
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22000021}
+  - component: {fileID: 22000022}
+  - component: {fileID: 22000023}
+  m_Layer: 5
+  m_Name: Heart 2
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &22000021
+RectTransform:
+  m_GameObject: {fileID: 22000020}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 22000002}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -80, y: -34}
+  m_SizeDelta: {x: 38, y: 38}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &22000022
+CanvasRenderer:
+  m_GameObject: {fileID: 22000020}
+  m_CullTransparentMesh: 1
+--- !u!114 &22000023
+MonoBehaviour:
+  m_GameObject: {fileID: 22000020}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_Texture: {fileID: 2800000, guid: f27d74922827406a84c5f48d3bf80f6c, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+--- !u!1 &22000030
+GameObject:
+  m_ObjectHideFlags: 0
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 22000031}
+  - component: {fileID: 22000032}
+  - component: {fileID: 22000033}
+  m_Layer: 5
+  m_Name: Heart 3
+  m_TagString: Untagged
+  m_IsActive: 1
+--- !u!224 &22000031
+RectTransform:
+  m_GameObject: {fileID: 22000030}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 22000002}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -38, y: -34}
+  m_SizeDelta: {x: 38, y: 38}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &22000032
+CanvasRenderer:
+  m_GameObject: {fileID: 22000030}
+  m_CullTransparentMesh: 1
+--- !u!114 &22000033
+MonoBehaviour:
+  m_GameObject: {fileID: 22000030}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_Maskable: 1
+  m_Texture: {fileID: 2800000, guid: f27d74922827406a84c5f48d3bf80f6c, type: 3}
+  m_UVRect:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 22000002}
   - {fileID: 330585546}
   - {fileID: 410087041}
   - {fileID: 832575519}
